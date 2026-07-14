@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gram Panchayat Mendki — Village Information Portal</title>
+<meta name="description" content="Village information and services portal for Gram Panchayat Mendki — farmers, students, schools, hospitals and emergency helplines in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Khand:wght@500;600;700&family=Hind:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDE9DA;
+    --paper-2:#F7F4E9;
+    --ink:#25241F;
+    --ink-soft:#55524A;
+    --green:#3F6B4A;
+    --green-deep:#2A4A35;
+    --turmeric:#D7A22A;
+    --rust:#B5502B;
+    --line:#B9AF92;
+    --radius:4px;
+    --font-display:'Khand',sans-serif;
+    --font-body:'Hind',sans-serif;
+    --font-mono:'IBM Plex Mono',monospace;
+    --nav-h:62px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.55;
+  }
+  img,svg{display:block;}
+  a{color:var(--green-deep);}
+  .container{max-width:1040px;margin:0 auto;padding:0 20px;}
+
+  /* ---------- Skip link & accessibility bar ---------- */
+  .skip-link{
+    position:absolute;left:-999px;top:0;
+    background:var(--ink);color:var(--paper);
+    padding:10px 16px;z-index:200;font-family:var(--font-body);
+  }
+  .skip-link:focus{left:8px;top:8px;}
+
+  .a11y-bar{
+    background:var(--ink);color:var(--paper-2);
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.02em;
+  }
+  .a11y-bar .container{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:6px;padding-bottom:6px;gap:12px;flex-wrap:wrap;
+  }
+  .a11y-left{opacity:.85;}
+  .a11y-right{display:flex;align-items:center;gap:8px;}
+  .a11y-right span{opacity:.7;margin-right:2px;}
+  .font-btn{
+    background:transparent;border:1px solid #6b6a62;color:var(--paper-2);
+    font-family:var(--font-mono);font-size:11px;
+    width:26px;height:26px;border-radius:3px;cursor:pointer;
+  }
+  .font-btn:hover{border-color:var(--turmeric);color:var(--turmeric);}
+
+  /* ---------- Disclaimer banner ---------- */
+  .disclaimer-banner{
+    background:var(--turmeric);color:var(--ink);
+    font-size:13.5px;padding:9px 0;text-align:center;
+    border-bottom:1px solid var(--ink);
+  }
+  .disclaimer-banner strong{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.03em;}
+  .disclaimer-banner a{color:var(--ink);text-decoration:underline;font-weight:600;}
+
+  /* ---------- Header / letterhead ---------- */
+  header.letterhead{
+    background:linear-gradient(180deg,var(--paper-2),var(--paper));
+    border-bottom:1px solid var(--line);
+    padding:28px 0 0;
+  }
+  .letterhead-row{
+    display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  }
+  .seal{width:92px;height:92px;flex-shrink:0;}
+  .seal text{
+    font-family:var(--font-display);
+    font-weight:600;
+    fill:var(--ink);
+    letter-spacing:1.5px;
+  }
+  .title-block{flex:1;min-width:220px;}
+  .title-block .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;letter-spacing:.08em;
+    color:var(--ink-soft);text-transform:uppercase;
+  }
+  .title-block h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(28px,5vw,42px);
+    letter-spacing:.02em;
+    text-transform:uppercase;
+    margin:2px 0 4px;
+    color:var(--ink);
+  }
+  .title-block p.tagline{
+    margin:0;font-size:16px;color:var(--ink-soft);
+  }
+
+  /* ledger stats strip */
+  .ledger{
+    margin-top:22px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .ledger-cell{
+    padding:14px 16px;
+    border-right:1px solid var(--line);
+    text-align:center;
+  }
+  .ledger-cell:last-child{border-right:none;}
+  .ledger-cell .num{
+    font-family:var(--font-mono);font-size:22px;font-weight:500;color:var(--green-deep);
+  }
+  .ledger-cell .lbl{
+    font-family:var(--font-display);font-size:12px;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--ink-soft);margin-top:2px;
+  }
+  .ledger-caption{
+    text-align:center;font-family:var(--font-mono);font-size:11px;
+    color:var(--ink-soft);padding:6px 0 16px;
+  }
+
+  /* ---------- Sticky nav ---------- */
+  nav.sitenav{
+    position:sticky;top:0;z-index:100;
+    background:var(--green-deep);
+    border-bottom:3px solid var(--turmeric);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    height:var(--nav-h);gap:16px;
+  }
+  .nav-links{
+    display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0;
+  }
+  .nav-links a{
+    display:block;color:var(--paper-2);text-decoration:none;
+    font-family:var(--font-display);font-weight:600;font-size:15px;
+    letter-spacing:.03em;text-transform:uppercase;
+    padding:10px 12px;border-radius:3px;
+  }
+  .nav-links a:hover, .nav-links a:focus{background:rgba(255,255,255,.12);outline:none;}
+  .nav-search{
+    display:flex;align-items:center;background:rgba(255,255,255,.94);
+    border-radius:3px;overflow:hidden;flex-shrink:0;
+  }
+  .nav-search input{
+    border:none;outline:none;background:transparent;
+    font-family:var(--font-body);font-size:14px;
+    padding:9px 10px;width:180px;color:var(--ink);
+  }
+  .nav-search .icon{padding:0 8px;color:var(--ink-soft);}
+  .nav-toggle{
+    display:none;background:transparent;border:1px solid rgba(255,255,255,.5);
+    color:var(--paper-2);border-radius:3px;width:38px;height:38px;
+    font-size:18px;cursor:pointer;
+  }
+
+  /* ---------- Hero / directory ---------- */
+  .hero{padding:38px 0 8px;}
+  .hero h2{
+    font-family:var(--font-display);font-weight:700;
+    font-size:clamp(26px,4vw,36px);margin:0 0 8px;
+    letter-spacing:.01em;
+  }
+  .hero p{max-width:560px;color:var(--ink-soft);margin:0 0 22px;font-size:16.5px;}
+  #noResults{
+    display:none;background:var(--paper-2);border:1px dashed var(--line);
+    padding:16px;border-radius:var(--radius);font-size:14.5px;color:var(--ink-soft);
+    margin-bottom:18px;
+  }
+  .directory{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:36px;
+  }
+  .directory a{
+    background:var(--paper-2);border:1px solid var(--line);
+    border-radius:var(--radius);text-decoration:none;color:var(--ink);
+    padding:16px 10px;text-align:center;transition:transform .15s ease, border-color .15s ease;
+  }
+  .directory a:hover{border-color:var(--green);transform:translateY(-3px);}
+  .directory .ico{width:30px;height:30px;margin:0 auto 8px;}
+  .directory .lbl{
+    font-family:var(--font-display);font-weight:600;font-size:14px;
+    text-transform:uppercase;letter-spacing:.03em;
+  }
+
+  /* ---------- Section panels ---------- */
+  .panel{
+    padding:40px 0;border-top:1px solid var(--line);
+    opacity:0;transform:translateY(16px);
+    transition:opacity .55s ease, transform .55s ease;
+    scroll-margin-top:96px;
+  }
+  .panel.in-view{opacity:1;transform:none;}
+  .panel-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+  .panel-head .ico-chip{
+    width:46px;height:46px;border-radius:50%;background:var(--green);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .panel-head .ico-chip svg{width:24px;height:24px;stroke:var(--paper-2);}
+  .panel.alert .ico-chip{background:var(--rust);}
+  .panel-head h3{
+    font-family:var(--font-display);font-weight:700;font-size:26px;
+    text-transform:uppercase;letter-spacing:.02em;margin:0;
+  }
+  .panel-sub{color:var(--ink-soft);margin:0 0 6px 60px;max-width:620px;font-size:15.5px;}
+  .badge{
+    display:inline-block;font-family:var(--font-mono);font-size:11px;
+    letter-spacing:.04em;text-transform:uppercase;
+    background:var(--paper-2);border:1px solid var(--line);color:var(--ink-soft);
+    padding:3px 8px;border-radius:3px;margin:8px 0 22px 60px;
+  }
+
+  .entries{margin-left:60px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .entries.single{grid-template-columns:1fr;}
+  .entry{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;
+  }
+  .entry .tag{
+    display:inline-block;font-family:var(--font-mono);font-size:10.5px;
+    letter-spacing:.05em;text-transform:uppercase;color:var(--green-deep);
+    background:rgba(63,107,74,.12);padding:2px 7px;border-radius:3px;margin-bottom:8px;
+  }
+  .entry .tag.alert-tag{color:var(--rust);background:rgba(181,80,43,.12);}
+  .entry h4{font-family:var(--font-display);font-size:17px;font-weight:600;margin:0 0 6px;letter-spacing:.01em;}
+  .entry p{margin:0;font-size:14.5px;color:var(--ink-soft);}
+  .entry .meta{
+    margin-top:8px;font-family:var(--font-mono);font-size:12.5px;color:var(--ink);
+  }
+  .chips{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
+  .chip{
+    font-family:var(--font-mono);font-size:10.5px;background:var(--paper);
+    border:1px solid var(--line);padding:2px 7px;border-radius:3px;color:var(--ink-soft);
+  }
+  table.rates{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px;}
+  table.rates td, table.rates th{
+    border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;
+  }
+  table.rates th{font-family:var(--font-display);font-weight:600;text-transform:uppercase;font-size:12px;color:var(--ink-soft);}
+  table.rates td.num{font-family:var(--font-mono);text-align:right;}
+
+  /* ---------- Helpline tiles ---------- */
+  .tile-grid{margin-left:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .tile{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px;text-align:center;text-decoration:none;color:var(--ink);
+  }
+  .tile.live:hover{border-color:var(--rust);}
+  .tile .num{font-family:var(--font-mono);font-size:22px;font-weight:500;color:var(--rust);}
+  .tile .name{font-family:var(--font-display);font-size:13px;text-transform:uppercase;letter-spacing:.03em;margin-top:2px;}
+  .subhead{
+    font-family:var(--font-display);font-weight:600;font-size:14px;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--ink-soft);margin:26px 0 10px 60px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--green-deep);color:var(--paper-2);padding:30px 0 18px;margin-top:10px;
+  }
+  footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;}
+  footer h5{font-family:var(--font-display);font-size:14px;letter-spacing:.05em;text-transform:uppercase;margin:0 0 8px;color:var(--turmeric);}
+  footer p{margin:0 0 4px;font-size:13.5px;color:#D8D6C6;}
+  .footer-credit{
+    text-align:center;font-family:var(--font-mono);font-size:11px;color:#9CA89D;
+    border-top:1px solid rgba(255,255,255,.12);margin-top:20px;padding-top:14px;
+  }
+
+  /* ---------- Floating emergency button ---------- */
+  .float-emg{
+    position:fixed;right:18px;bottom:18px;z-index:150;
+    background:var(--rust);color:#fff;text-decoration:none;
+    font-family:var(--font-display);font-weight:600;letter-spacing:.03em;
+    padding:13px 18px;border-radius:30px;display:flex;align-items:center;gap:8px;
+    box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:14px;text-transform:uppercase;
+  }
+  .float-emg svg{width:18px;height:18px;stroke:#fff;}
+
+  :focus-visible{outline:3px solid var(--turmeric);outline-offset:2px;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:880px){
+    .entries{grid-template-columns:1fr;margin-left:0;}
+    .tile-grid{grid-template-columns:repeat(2,1fr);margin-left:0;}
+    .panel-sub, .badge, .subhead{margin-left:0;}
+    .directory{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:760px){
+    .nav-links{
+      position:absolute;top:var(--nav-h);left:0;right:0;
+      background:var(--green-deep);flex-direction:column;align-items:stretch;
+      max-height:0;overflow:hidden;transition:max-height .25s ease;
+      border-bottom:3px solid var(--turmeric);
+    }
+    .nav-links.open{max-height:340px;}
+    .nav-links a{padding:14px 20px;}
+    .nav-toggle{display:block;}
+    .nav-search{order:2;}
+    .nav-search input{width:130px;}
+  }
+  @media (max-width:600px){
+    .ledger{grid-template-columns:repeat(2,1fr);}
+    .ledger-cell:nth-child(2){border-right:none;}
+    .ledger-cell{border-bottom:1px solid var(--line);}
+    .tile-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important;}
+    .panel{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<div class="a11y-bar">
+  <div class="container">
+    <div class="a11y-left">GOVERNMENT OF MAHARASHTRA · GRAM PANCHAYAT E-SEVA PORTAL (PROTOTYPE)</div>
+    <div class="a11y-right">
+      <span>TEXT SIZE</span>
+      <button class="font-btn" onclick="adjustFont(-1)" aria-label="Decrease text size">A-</button>
+      <button class="font-btn" onclick="resetFont()" aria-label="Reset text size">A</button>
+      <button class="font-btn" onclick="adjustFont(1)" aria-label="Increase text size">A+</button>
+    </div>
+  </div>
+</div>
+
+<div class="disclaimer-banner">
+  <div class="container">
+    <strong>Academic prototype:</strong> a proposed website template, not a live system. All names, numbers and figures shown below are illustrative sample data — see <a href="#about">About this Prototype</a>.
+  </div>
+</div>
+
+<header class="letterhead">
+  <div class="container">
+    <div class="letterhead-row">
+      <svg class="seal" viewBox="0 0 160 160" role="img" aria-label="Gram Panchayat Mendki seal">
+        <circle cx="80" cy="80" r="74" fill="none" stroke="#25241F" stroke-width="2"/>
+        <circle cx="80" cy="80" r="64" fill="none" stroke="#D7A22A" stroke-width="1.5"/>
+        <path id="topArc" d="M 22,92 A 58,58 0 1 1 138,92" fill="none"/>
+        <text font-size="11.5"><textPath href="#topArc" startOffset="50%" text-anchor="middle">GRAM PANCHAYAT</textPath></text>
+        <!-- banyan tree -->
+        <g stroke="#3F6B4A" stroke-width="2.4" fill="none" stroke-linecap="round">
+          <ellipse cx="80" cy="68" rx="26" ry="15" />
+          <line x1="80" y1="80" x2="80" y2="100"/>
+          <line x1="66" y1="76" x2="60" y2="100"/>
+          <line x1="94" y1="76" x2="100" y2="100"/>
+          <line x1="58" y1="103" x2="102" y2="103"/>
+        </g>
+        <text x="80" y="120" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="1">MENDKI</text>
+        <text x="80" y="132" font-size="8.5" text-anchor="middle" fill="#55524A" letter-spacing="1">MAHARASHTRA</text>
+      </svg>
+      <div class="title-block">
+        <div class="eyebrow">Village Information &amp; Services Portal</div>
+        <h1>Gram Panchayat Mendki</h1>
+        <p class="tagline">One place for farm schemes, schools, health centre timings and emergency numbers.</p>
+      </div>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-cell"><div class="num">2,480</div><div class="lbl">Population</div></div>
+      <div class="ledger-cell"><div class="num">512</div><div class="lbl">Households</div></div>
+      <div class="ledger-cell"><div class="num">5</div><div class="lbl">Wards</div></div>
+      <div class="ledger-cell"><div class="num">6.2 km²</div><div class="lbl">Area</div></div>
+    </div>
+    <div class="ledger-caption">Sample figures — to be verified against official Gram Panchayat records</div>
+  </div>
+</header>
+
+<nav class="sitenav">
+  <div class="container nav-inner">
+    <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Toggle menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#main">Home</a></li>
+      <li><a href="#farmers">Farmers</a></li>
+      <li><a href="#students">Students</a></li>
+      <li><a href="#schools">Schools</a></li>
+      <li><a href="#hospitals">Hospitals</a></li>
+      <li><a href="#helpline">Helpline</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="nav-search">
+      <span class="icon">⌕</span>
+      <input type="text" placeholder="Search schemes, contacts, numbers…" oninput="filterSite(this.value)" aria-label="Search the portal">
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container">
+    <section class="hero">
+      <h2>Everything Mendki needs, in one place.</h2>
+      <p>Find farm schemes, scholarships, school and hospital details, and emergency numbers — without waiting in line at the office. Built to work on any phone.</p>
+
+      <div id="noResults">No matching results. Try a different word — or jump straight to the <a href="#helpline">Helpline</a> section for emergency numbers.</div>
+
+      <div class="directory">
+        <a href="#farmers"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="#3F6B4A" stroke-width="2" stroke-linecap="round"><path d="M16 28V10"/><path d="M16 10c0-4-3-6-7-6 0 4 3 6 7 6Z"/><path d="M16 16c0-4 3-6 7-6 0 4-3 6-7 6Z"/><path d="M16 22c0-3.5-2.5-5-6-5 0 3.5 2.5 5 6 5Z"/></svg><div class="lbl">Farmers</div></a>
+        <a href="#students"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="#3F6B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9 4 13l12 4 12-4-12-4Z"/><path d="M9 15.5V22c0 1.5 3 3 7 3s7-1.5 7-3v-6.5"/></svg><div class="lbl">Students</div></a>
+        <a href="#schools"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="#3F6B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6a4 4 0 0 1 4 4v2H12v-2a4 4 0 0 1 4-4Z"/><path d="M8 12h16l-1.5 13h-13L8 12Z"/><path d="M13 25v-5h6v5"/></svg><div class="lbl">Schools</div></a>
+        <a href="#hospitals"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="#3F6B4A" stroke-width="2" stroke-linecap="round"><rect x="6" y="6" width="20" height="20" rx="2"/><path d="M16 11v10M11 16h10"/></svg><div class="lbl">Hospitals</div></a>
+        <a href="#helpline"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="#3F6B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6c-2 0-3 1-3 3 0 8 9 17 17 17 2 0 3-1 3-3l-1-4-5-1-2 2c-3-1.5-5.5-4-7-7l2-2-1-5-3-1Z"/></svg><div class="lbl">Helpline</div></a>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="panel" id="about">
+      <div class="panel-head">
+        <div class="ico-chip"><svg viewBox="0 0 32 32" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="11"/><path d="M16 14v8M16 10v.5"/></svg></div>
+        <h3>About This Prototype</h3>
+      </div>
+      <p class="panel-sub">What this site is, what it isn't, and how the data was chosen.</p>
+      <span class="badge">Academic Internship Project</span>
+
+      <div class="entries single">
+        <div class="entry">
+          <h4>This is a template, not a record-keeping system</h4>
+          <p>This portal was built as a proposed information-access tool for a mandatory rural internship project. It is a design and functionality demonstration — a blank format the Gram Panchayat could adopt and fill in, not a finished directory of verified facts.</p>
+        </div>
+        <div class="entry">
+          <h4>Why the data is illustrative</h4>
+          <p>Every figure on this site — population counts, school names, contact numbers, mandi rates, office timings — is sample data written to show how the layout and search would work, not figures collected from official Panchayat registers. As a student, I do not have the authority or access to extract official records; only Gram Panchayat staff can verify and enter those. The only real data are the All-India emergency helpline numbers under Helpline, which are public and unchanging.</p>
+        </div>
+        <div class="entry">
+          <h4>How an adopting Panchayat would use it</h4>
+          <p>Replace each bracketed placeholder and "Sample Data" entry with verified figures from Panchayat records — population and household counts from census data, school and health centre details from the respective departments, and local contact numbers from the office. The layout, search, and accessibility features need no further work.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FARMERS ===================== -->
+    <section class="panel" id="farmers">
+      <div class="panel-head">
+        <div class="ico-chip"><svg viewBox="0 0 32 32" fill="none" stroke-width="2" stroke-linecap="round"><path d="M16 28V10"/><path d="M16 10c0-4-3-6-7-6 0 4 3 6 7 6Z"/><path d="M16 16c0-4 3-6 7-6 0 4-3 6-7 6Z"/><path d="M16 22c0-3.5-2.5-5-6-5 0 3.5 2.5 5 6 5Z"/></svg></div>
+        <h3>Farmers</h3>
+      </div>
+      <p class="panel-sub">Schemes, soil and crop support, and market rates for Mendki's farming families.</p>
+
+      <div class="entries">
+        <div class="entry" data-search="pm-kisan income support scheme farmer">
+          <span class="tag">Scheme</span>
+          <h4>PM-KISAN Income Support</h4>
+          <p>Direct income support for landholding farmer families, paid in three instalments a year. Check enrolment status at the Panchayat office or nearest Common Service Centre.</p>
+        </div>
+        <div class="entry" data-search="pmfby crop insurance fasal bima scheme">
+          <span class="tag">Scheme</span>
+          <h4>Pradhan Mantri Fasal Bima Yojana</h4>
+          <p>Crop insurance against drought, flood and pest damage. Apply through a bank or Common Service Centre during the notified sowing season.</p>
+        </div>
+        <div class="entry" data-search="soil health card testing fertiliser scheme">
+          <span class="tag">Scheme</span>
+          <h4>Soil Health Card</h4>
+          <p>Free soil testing every two years with fertiliser recommendations. Ask the village Krishi Sevak to schedule a sample collection.</p>
+        </div>
+        <div class="entry" data-search="kisan call centre crop advice helpline national">
+          <span class="tag">National Helpline</span>
+          <h4>Kisan Call Centre</h4>
+          <p>Free crop advice in your language, every day from 6 am to 10 pm.</p>
+          <div class="meta">📞 1800-180-1551 (toll-free)</div>
+        </div>
+        <div class="entry" data-search="krishi sevak agriculture officer contact sample">
+          <span class="tag">Contact</span>
+          <h4>Krishi Sevak / Agriculture Officer</h4>
+          <p>Visits the Panchayat office every Wednesday for crop guidance and scheme applications.</p>
+          <div class="meta">Name: [Officer name] · Phone: [sample] 9XXXXXXXXX</div>
+        </div>
+        <div class="entry" data-search="mandi rates market price cotton soybean tur sample">
+          <span class="tag">Sample Data</span>
+          <h4>Mandi Reference Rates</h4>
+          <table class="rates">
+            <tr><th>Crop</th><th>₹ / Quintal</th></tr>
+            <tr><td>Cotton</td><td class="num">6,800</td></tr>
+            <tr><td>Soybean</td><td class="num">4,300</td></tr>
+            <tr><td>Tur (Arhar)</td><td class="num">7,100</td></tr>
+          </table>
+          <p style="margin-top:8px;font-size:12.5px;">Sample rates — confirm at the nearest APMC market before selling.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== STUDENTS ===================== -->
+    <section class="panel" id="students">
+      <div class="panel-head">
+        <div class="ico-chip"><svg viewBox="0 0 32 32" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9 4 13l12 4 12-4-12-4Z"/><path d="M9 15.5V22c0 1.5 3 3 7 3s7-1.5 7-3v-6.5"/></svg></div>
+        <h3>Students</h3>
+      </div>
+      <p class="panel-sub">Scholarships, study support and exam information for students in Mendki.</p>
+
+      <div class="entries">
+        <div class="entry" data-search="post matric scholarship sc st obc mahadbt">
+          <span class="tag">Scheme</span>
+          <h4>Post-Matric Scholarship</h4>
+          <p>Fee reimbursement and a maintenance allowance for eligible SC/ST/OBC students after Class 10. Apply on the MahaDBT portal — ask the school clerk for help.</p>
+        </div>
+        <div class="entry" data-search="rajarshi shahu maharaj scholarship higher education">
+          <span class="tag">Scheme</span>
+          <h4>Rajarshi Chhatrapati Shahu Maharaj Scholarship</h4>
+          <p>Financial aid for students from economically weaker families pursuing higher education in Maharashtra.</p>
+        </div>
+        <div class="entry" data-search="village library timing reading room sample">
+          <span class="tag">Sample Data</span>
+          <h4>Village Library</h4>
+          <p>Open Monday to Saturday, near the Gram Panchayat office.</p>
+          <div class="meta">4:00 pm – 7:00 pm</div>
+        </div>
+        <div class="entry" data-search="ssc hsc board exam dates maharashtra state board sample">
+          <span class="tag">Sample Data</span>
+          <h4>Board Exam Schedule</h4>
+          <p>SSC and HSC exam dates are released by the Maharashtra State Board each January. Check the notice board at school.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SCHOOLS ===================== -->
+    <section class="panel" id="schools">
+      <div class="panel-head">
+        <div class="ico-chip"><svg viewBox="0 0 32 32" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6a4 4 0 0 1 4 4v2H12v-2a4 4 0 0 1 4-4Z"/><path d="M8 12h16l-1.5 13h-13L8 12Z"/><path d="M13 25v-5h6v5"/></svg></div>
+        <h3>Schools</h3>
+      </div>
+      <p class="panel-sub">Schools serving Mendki, with grade ranges and contact details.</p>
+      <span class="badge">Sample data — replace with verified school records</span>
+
+      <div class="entries">
+        <div class="entry" data-search="zilla parishad primary school mendki ward 1">
+          <span class="tag">Primary</span>
+          <h4>ZP Primary School, Mendki — Ward 1</h4>
+          <p>Grades 1–4 · Medium of instruction: Marathi</p>
+          <div class="meta">Headmaster: [sample name] · 9XXXXXXXXX</div>
+          <div class="chips"><span class="chip">Mid-Day Meal</span><span class="chip">Playground</span></div>
+        </div>
+        <div class="entry" data-search="zilla parishad upper primary school mendki">
+          <span class="tag">Upper Primary</span>
+          <h4>ZP Upper Primary School, Mendki</h4>
+          <p>Grades 5–7 · Medium of instruction: Marathi</p>
+          <div class="meta">Headmaster: [sample name] · 9XXXXXXXXX</div>
+          <div class="chips"><span class="chip">Mid-Day Meal</span><span class="chip">Library</span></div>
+        </div>
+        <div class="entry" data-search="mendki secondary school grades 8 10">
+          <span class="tag">Secondary</span>
+          <h4>Mendki Secondary School</h4>
+          <p>Grades 8–10 · Shared facility, 2 km from the main village — sample distance</p>
+          <div class="meta">Headmaster: [sample name] · 9XXXXXXXXX</div>
+          <div class="chips"><span class="chip">Science Lab</span><span class="chip">Library</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOSPITALS ===================== -->
+    <section class="panel" id="hospitals">
+      <div class="panel-head">
+        <div class="ico-chip"><svg viewBox="0 0 32 32" fill="none" stroke-width="2" stroke-linecap="round"><rect x="6" y="6" width="20" height="20" rx="2"/><path d="M16 11v10M11 16h10"/></svg></div>
+        <h3>Hospitals</h3>
+      </div>
+      <p class="panel-sub">Health centres, visiting hours, and immunisation schedules for Mendki.</p>
+      <span class="badge">Sample data — replace with verified health records</span>
+
+      <div class="entries">
+        <div class="entry" data-search="primary health sub centre anm checkup immunisation antenatal">
+          <span class="tag">Sub-Centre</span>
+          <h4>Primary Health Sub-Centre, Mendki</h4>
+          <p>Basic check-ups, immunisation and antenatal care.</p>
+          <div class="meta">ANM on duty: Mon–Sat, 9 am–4 pm · [sample] 9XXXXXXXXX</div>
+        </div>
+        <div class="entry" data-search="primary health centre phc doctor opd nearest">
+          <span class="tag">PHC</span>
+          <h4>Nearest Primary Health Centre</h4>
+          <p>[Sample PHC name], approx. 4 km from Mendki. Doctor available for OPD consultations.</p>
+          <div class="meta">OPD timing: 9 am – 2 pm, Mon–Sat</div>
+        </div>
+        <div class="entry" data-search="asha worker home visit maternal child health">
+          <span class="tag">Contact</span>
+          <h4>ASHA Worker</h4>
+          <p>Available for home visits on maternal and child health, and government health scheme guidance.</p>
+          <div class="meta">Name: [sample name] · 9XXXXXXXXX</div>
+        </div>
+        <div class="entry" data-search="vaccination immunisation day anganwadi schedule">
+          <span class="tag">Sample Data</span>
+          <h4>Immunisation Day</h4>
+          <p>Held at the Anganwadi centre, every 2nd and 4th Wednesday of the month.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HELPLINE ===================== -->
+    <section class="panel alert" id="helpline">
+      <div class="panel-head">
+        <div class="ico-chip"><svg viewBox="0 0 32 32" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6c-2 0-3 1-3 3 0 8 9 17 17 17 2 0 3-1 3-3l-1-4-5-1-2 2c-3-1.5-5.5-4-7-7l2-2-1-5-3-1Z"/></svg></div>
+        <h3>Helpline</h3>
+      </div>
+      <p class="panel-sub">Tap any number below to call directly from your phone.</p>
+
+      <div class="subhead">All-India Emergency Numbers</div>
+      <div class="tile-grid">
+        <a class="tile live" href="tel:100" data-search="police emergency number helpline">
+          <div class="num">100</div><div class="name">Police</div>
+        </a>
+        <a class="tile live" href="tel:101" data-search="fire emergency number helpline">
+          <div class="num">101</div><div class="name">Fire</div>
+        </a>
+        <a class="tile live" href="tel:108" data-search="ambulance emergency number helpline free 24x7">
+          <div class="num">108</div><div class="name">Ambulance</div>
+        </a>
+        <a class="tile live" href="tel:181" data-search="women helpline number">
+          <div class="num">181</div><div class="name">Women's Helpline</div>
+        </a>
+        <a class="tile live" href="tel:1098" data-search="child helpline number">
+          <div class="num">1098</div><div class="name">Child Helpline</div>
+        </a>
+        <a class="tile live" href="tel:1070" data-search="disaster management helpline number">
+          <div class="num">1070</div><div class="name">Disaster Mgmt.</div>
+        </a>
+        <a class="tile live" href="tel:14567" data-search="senior citizen helpline number elderly">
+          <div class="num">14567</div><div class="name">Senior Citizens</div>
+        </a>
+        <a class="tile live" href="tel:112" data-search="national emergency number">
+          <div class="num">112</div><div class="name">National Emergency</div>
+        </a>
+      </div>
+
+      <div class="subhead">Gram Panchayat Mendki Office</div>
+      <div class="entries single" style="margin-left:60px;">
+        <div class="entry" data-search="sarpanch gram sevak panchayat office contact sample grievance complaint">
+          <span class="tag alert-tag">Sample Data</span>
+          <h4>Office Contacts &amp; Grievances</h4>
+          <p>Sarpanch: [sample name] · Gram Sevak: [sample name]</p>
+          <div class="meta">Office hours: Mon–Sat, 10 am – 5 pm · [sample] 9XXXXXXXXX</div>
+          <p style="margin-top:8px;">For complaints about water supply, roads, or electricity, visit the office during working hours or call ahead.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<a class="float-emg" href="#helpline" aria-label="Jump to emergency helpline numbers">
+  <svg viewBox="0 0 32 32" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6c-2 0-3 1-3 3 0 8 9 17 17 17 2 0 3-1 3-3l-1-4-5-1-2 2c-3-1.5-5.5-4-7-7l2-2-1-5-3-1Z"/></svg>
+  Emergency
+</a>
+
+<footer>
+  <div class="container">
+    <div>
+      <h5>Gram Panchayat Mendki</h5>
+      <p>[Sample address], Mendki, Maharashtra, India</p>
+      <p>Office hours: Mon–Sat, 10:00 am – 5:00 pm</p>
+    </div>
+    <div>
+      <h5>About this portal</h5>
+      <p>Built to bring farmer schemes, school records, health centre details and emergency numbers onto one page villagers can reach from any phone.</p>
+    </div>
+  </div>
+  <div class="footer-credit">
+    Prototype built as part of a Rural Internship Project, June 2026 · All names, numbers and figures shown are illustrative sample data, not official records · Language: English
+  </div>
+</footer>
+
+<script>
+  function filterSite(q){
+    q = q.trim().toLowerCase();
+    var cards = document.querySelectorAll('[data-search]');
+    var visible = 0;
+    cards.forEach(function(c){
+      var hay = c.getAttribute('data-search') || '';
+      var match = q === '' || hay.indexOf(q) !== -1;
+      c.style.display = match ? '' : 'none';
+      if(match) visible++;
+    });
+    document.getElementById('noResults').style.display = (q !== '' && visible === 0) ? 'block' : 'none';
+  }
+
+  var fontStep = 0;
+  var sizes = ['93%','100%','110%','120%'];
+  function adjustFont(delta){
+    fontStep = Math.max(-1, Math.min(2, fontStep + delta));
+    document.documentElement.style.fontSize = sizes[fontStep + 1];
+  }
+  function resetFont(){ fontStep = 0; document.documentElement.style.fontSize = sizes[1]; }
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var panels = document.querySelectorAll('.panel');
+  if(!reduceMotion && 'IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in-view'); obs.unobserve(e.target); }
+      });
+    }, {threshold:0.12});
+    panels.forEach(function(p){ obs.observe(p); });
+  } else {
+    panels.forEach(function(p){ p.classList.add('in-view'); });
+  }
+
+  document.getElementById('navLinks').addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ this.classList.remove('open'); }
+  });
+</script>
+</body>
+</html>
